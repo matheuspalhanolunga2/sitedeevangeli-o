@@ -1,0 +1,204 @@
+/* ===================
+   Reset básico e body
+   =================== */
+body {
+  margin: 0;
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;   /* altura mínima da tela */
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #000; /* fallback */
+}
+
+/* Fundo com pseudo-elemento para funcionar em mobile */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background-image: url('biblia.png03.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  z-index: -1; /* fica atrás de tudo */
+  will-change: transform;
+  transform: translateZ(0);        /* padrão */
+  -webkit-transform: translateZ(0); /* ajuda em mobile */
+}
+
+/* ===================
+   Card central
+   =================== */
+.card {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 1; /* garante que o card fique acima do fundo */
+}
+
+.icon {
+  width: 70px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Merriweather', serif;
+  color: #fff;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+  font-size: 1.6rem;
+}
+
+blockquote {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #f9fafb;
+  padding: 15px;
+  border-left: 5px solid #f59e0b;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  margin: 20px 0;
+  transition: opacity 0.4s ease;
+}
+
+/* ===================
+   Botões
+   =================== */
+button {
+  padding: 12px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-size: 1rem;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+}
+
+/* Efeito onda no clique */
+button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 300%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 0.6s ease;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+button:active::after {
+  width: 500%;
+}
+
+button span {
+  position: relative;
+  z-index: 1;
+}
+
+button.secondary {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+}
+
+/* ===================
+   Toast
+   =================== */
+#toast {
+  visibility: hidden;
+  min-width: 250px;
+  margin-left: -125px;
+  background: #22c55e;
+  color: white;
+  text-align: center;
+  border-radius: 12px;
+  padding: 16px;
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  z-index: 999;
+}
+
+#toast.show {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================
+   Responsividade
+   =================== */
+@media (max-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  blockquote {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  button {
+    width: 100%;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+
+  .icon {
+    width: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  blockquote {
+    font-size: 0.95rem;
+  }
+
+  button {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .icon {
+    width: 50px;
+  }
+}
+
+
+
+
+
+
